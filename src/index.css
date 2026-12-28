@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+input[type="text"] {
+  @apply rounded-2xl  p-2 outline-0 min-w-4 max-[300px]:w-20 focus:bg-amber-50;
+}
+input[type="password"] {
+  @apply rounded-2xl border p-2 outline-0 min-w-4 max-[300px]:w-20;
+}
+label {
+  font-weight: bold;
+}
+
+textarea {
+  @apply focus:bg-amber-50;
+}
