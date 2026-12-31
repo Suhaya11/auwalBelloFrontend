@@ -1,15 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
-input[type="text"] {
-  @apply rounded-2xl  p-2 outline-0 min-w-4 max-[300px]:w-20 focus:bg-amber-50;
-}
-input[type="password"] {
-  @apply rounded-2xl border p-2 outline-0 min-w-4 max-[300px]:w-20;
-}
-label {
-  font-weight: bold;
+@theme {
+  --color-green: #355b43;
+  --color-ink: #252821;
+  --color-paper: #f8f7f2;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
 }
 
-textarea {
-  @apply focus:bg-amber-50;
+@layer base {
+  body {
+    @apply min-h-screen min-w-[320px] bg-paper font-sans text-ink antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
