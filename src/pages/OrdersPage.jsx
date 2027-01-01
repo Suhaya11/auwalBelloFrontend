@@ -53,9 +53,13 @@ function OrdersPage() {
   return (
     <StoreLayout>
       <div className="mb-8">
-        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">AUWAL MONOGRAM · YOUR ORDERS</p>
+        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">
+          AUWAL MONOGRAM · YOUR ORDERS
+        </p>
         <h1 className="mt-2 font-serif text-4xl font-medium">Your orders</h1>
-        <p className="mt-2 text-sm text-[#73766d]">Track the orders you’ve placed with the store.</p>
+        <p className="mt-2 text-sm text-[#73766d]">
+          Track the orders you’ve placed with the store.
+        </p>
       </div>
       <FeedbackMessage error={error} />
       {loading ? (
@@ -67,7 +71,10 @@ function OrdersPage() {
       ) : (
         <div className="grid gap-4">
           {orders.map((order) => (
-            <article className="rounded-xl border border-[#e8e7df] bg-white p-5" key={order._id}>
+            <article
+              className="rounded-xl border border-[#e8e7df] bg-white p-5"
+              key={order._id}
+            >
               <div className="flex flex-wrap justify-between gap-3">
                 <h2 className="font-semibold">Order {order._id}</h2>
                 <span className="rounded-full bg-[#edf0e9] px-3 py-1 text-xs font-semibold capitalize text-green">
@@ -79,19 +86,38 @@ function OrdersPage() {
               </p>
               <ul className="mt-4 grid gap-2">
                 {order.products?.map((product, index) => (
-                  <li className="flex justify-between gap-3 text-sm" key={`${product.productId}-${index}`}>
-                    <span>{product.title} · {product.size} · ×{product.qtt}</span>
-                    <span>${(Number(product.price || 0) * Number(product.qtt || 1)).toFixed(2)}</span>
+                  <li
+                    className="flex justify-between gap-3 text-sm"
+                    key={`${product.productId}-${index}`}
+                  >
+                    <span>
+                      {product.title} · {product.size} · ×{product.qtt}
+                    </span>
+                    <span>
+                      NGN{" "}
+                      {(
+                        Number(product.price || 0) * Number(product.qtt || 1)
+                      ).toFixed(2)}
+                    </span>
                   </li>
                 ))}
               </ul>
-              {order.note && <p className="mt-3 rounded bg-[#f7f6f1] p-3 text-sm">{order.note}</p>}
+              {order.note && (
+                <p className="mt-3 rounded bg-[#f7f6f1] p-3 text-sm">
+                  {order.note}
+                </p>
+              )}
               {order.status === "pending" && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   <input
                     className="min-w-48 flex-1 rounded-md border border-[#deded5] px-3 py-2 text-sm"
                     value={notes[order._id] || ""}
-                    onChange={(event) => setNotes((current) => ({ ...current, [order._id]: event.target.value }))}
+                    onChange={(event) =>
+                      setNotes((current) => ({
+                        ...current,
+                        [order._id]: event.target.value,
+                      }))
+                    }
                     placeholder="Optional cancellation note"
                     aria-label="Cancellation note"
                   />

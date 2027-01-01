@@ -141,7 +141,9 @@ function AdminAddProductPage() {
       setStatus({
         type: "error",
         message:
-          error instanceof Error ? error.message : "Could not read the selected images.",
+          error instanceof Error
+            ? error.message
+            : "Could not read the selected images.",
       });
     } finally {
       setIsProcessingImages(false);
@@ -205,223 +207,223 @@ function AdminAddProductPage() {
   return (
     <StoreLayout>
       <section className="rounded-xl border border-[#e8e7df] bg-white p-5 shadow-sm sm:p-8">
-          <div className="mb-8">
-            <p className="mb-2 text-xs font-bold tracking-[1.5px] text-[#9b755a] uppercase">
-              AUWAL MONOGRAM · PRODUCT MANAGEMENT
-            </p>
-            <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-              Add a product
-            </h1>
-            <p className="mt-2 text-sm leading-6 text-[#74776e]">
-              Add product details, images from your device, and available sizes.
-            </p>
-          </div>
+        <div className="mb-8">
+          <p className="mb-2 text-xs font-bold tracking-[1.5px] text-[#9b755a] uppercase">
+            AUWAL MONOGRAM · PRODUCT MANAGEMENT
+          </p>
+          <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+            Add a product
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#74776e]">
+            Add product details, images from your device, and available sizes.
+          </p>
+        </div>
 
-          <form className="grid gap-7" onSubmit={handleSubmit}>
-            <section className="grid gap-5" aria-labelledby="details-heading">
-              <h2
-                className="border-b border-[#e8e7df] pb-3 text-sm font-semibold"
-                id="details-heading"
-              >
-                Product details
-              </h2>
+        <form className="grid gap-7" onSubmit={handleSubmit}>
+          <section className="grid gap-5" aria-labelledby="details-heading">
+            <h2
+              className="border-b border-[#e8e7df] pb-3 text-sm font-semibold"
+              id="details-heading"
+            >
+              Product details
+            </h2>
 
-              <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_160px]">
-                <label className="grid gap-2 text-sm font-medium" htmlFor="title">
-                  Product name
-                  <input
-                    className="h-11 rounded-md border border-[#deded5] px-3 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
-                    id="title"
-                    name="title"
-                    placeholder="e.g. Everyday linen shirt"
-                    required
-                  />
-                </label>
-
-                <label className="grid gap-2 text-sm font-medium" htmlFor="price">
-                  Price
-                  <div className="relative">
-                    <span className="absolute top-1/2 left-3 -translate-y-1/2 text-sm text-[#74776e]">
-                      $
-                    </span>
-                    <input
-                      className="h-11 w-full rounded-md border border-[#deded5] pr-3 pl-7 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
-                      id="price"
-                      name="price"
-                      type="number"
-                      min="0.01"
-                      step="0.01"
-                      placeholder="0.00"
-                      required
-                    />
-                  </div>
-                </label>
-              </div>
-
-              <label
-                className="grid gap-2 text-sm font-medium"
-                htmlFor="description"
-              >
-                Description
-                <textarea
-                  className="min-h-32 resize-y rounded-md border border-[#deded5] p-3 text-sm leading-6 outline-none focus:border-green focus:ring-2 focus:ring-green/15"
-                  id="description"
-                  name="description"
-                  minLength="10"
-                  maxLength="200"
-                  placeholder="Describe the product (10–200 characters)"
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_160px]">
+              <label className="grid gap-2 text-sm font-medium" htmlFor="title">
+                Product name
+                <input
+                  className="h-11 rounded-md border border-[#deded5] px-3 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
+                  id="title"
+                  name="title"
+                  placeholder="e.g. Everyday linen shirt"
                   required
                 />
-                <span className="text-xs font-normal text-[#85877d]">
-                  Keep the description between 10 and 200 characters.
-                </span>
               </label>
-            </section>
 
-            <section className="grid gap-4" aria-labelledby="images-heading">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7df] pb-3">
-                <div>
-                  <h2 className="text-sm font-semibold" id="images-heading">
-                    Product images
-                  </h2>
-                  <p className="mt-1 text-xs text-[#74776e]">
-                    Select image files from your device. Their file bytes are
-                    stored in the database.
-                  </p>
+              <label className="grid gap-2 text-sm font-medium" htmlFor="price">
+                Price
+                <div className="relative">
+                  <span className="absolute  pr-6 top-1/2 left-3 -translate-y-1/2 text-sm text-[#74776e]">
+                    N
+                  </span>
+                  <input
+                    className="h-11 w-full  rounded-md border border-[#deded5] pr-3 pl-7 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
+                    id="price"
+                    name="price"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="NGN 0.00"
+                    required
+                  />
                 </div>
-              </div>
+              </label>
+            </div>
 
-              <div className="grid gap-2">
-                <label
-                  className="text-sm font-medium"
-                  htmlFor="product-image-files"
-                >
-                  Select image files
-                </label>
-                <input
-                  className="block w-full cursor-pointer rounded-md border border-[#deded5] text-sm text-[#74776e] file:mr-4 file:cursor-pointer file:border-0 file:bg-[#f0f3ee] file:px-4 file:py-3 file:text-sm file:font-semibold file:text-green hover:file:bg-[#e6ece3]"
-                  id="product-image-files"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  disabled={isProcessingImages || isSubmitting}
-                  onChange={handleImageSelection}
-                />
-                <p className="text-xs leading-5 text-[#85877d]">
-                  You can select multiple images. Each file can be up to 5 MB,
-                  with up to 7 MB total.
+            <label
+              className="grid gap-2 text-sm font-medium"
+              htmlFor="description"
+            >
+              Description
+              <textarea
+                className="min-h-32 resize-y rounded-md border border-[#deded5] p-3 text-sm leading-6 outline-none focus:border-green focus:ring-2 focus:ring-green/15"
+                id="description"
+                name="description"
+                minLength="10"
+                maxLength="200"
+                placeholder="Describe the product (10–200 characters)"
+                required
+              />
+              <span className="text-xs font-normal text-[#85877d]">
+                Keep the description between 10 and 200 characters.
+              </span>
+            </label>
+          </section>
+
+          <section className="grid gap-4" aria-labelledby="images-heading">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7df] pb-3">
+              <div>
+                <h2 className="text-sm font-semibold" id="images-heading">
+                  Product images
+                </h2>
+                <p className="mt-1 text-xs text-[#74776e]">
+                  Select image files from your device. Their file bytes are
+                  stored in the database.
                 </p>
               </div>
+            </div>
 
-              {images.length === 0 && (
-                <p className="text-sm text-[#74776e]">No images selected yet.</p>
-              )}
+            <div className="grid gap-2">
+              <label
+                className="text-sm font-medium"
+                htmlFor="product-image-files"
+              >
+                Select image files
+              </label>
+              <input
+                className="block w-full cursor-pointer rounded-md border border-[#deded5] text-sm text-[#74776e] file:mr-4 file:cursor-pointer file:border-0 file:bg-[#f0f3ee] file:px-4 file:py-3 file:text-sm file:font-semibold file:text-green hover:file:bg-[#e6ece3]"
+                id="product-image-files"
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={isProcessingImages || isSubmitting}
+                onChange={handleImageSelection}
+              />
+              <p className="text-xs leading-5 text-[#85877d]">
+                You can select multiple images. Each file can be up to 5 MB,
+                with up to 7 MB total.
+              </p>
+            </div>
 
-              {images.map((image, index) => (
-                <div
-                  className="grid gap-3 rounded-lg border border-[#e8e7df] p-3 sm:grid-cols-[150px_minmax(0,1fr)_auto] sm:items-center"
-                  key={`${image.name}-${index}`}
+            {images.length === 0 && (
+              <p className="text-sm text-[#74776e]">No images selected yet.</p>
+            )}
+
+            {images.map((image, index) => (
+              <div
+                className="grid gap-3 rounded-lg border border-[#e8e7df] p-3 sm:grid-cols-[150px_minmax(0,1fr)_auto] sm:items-center"
+                key={`${image.name}-${index}`}
+              >
+                <ImagePreview src={image.dataUrl} index={index} />
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-medium text-ink">
+                    {image.name}
+                  </p>
+                  <p className="mt-1 text-xs text-[#85877d]">
+                    {(image.size / (1024 * 1024)).toFixed(2)} MB
+                  </p>
+                </div>
+                <button
+                  className="justify-self-start text-xs font-medium text-[#9a4b43] underline-offset-4 hover:underline sm:justify-self-auto"
+                  type="button"
+                  onClick={() => removeListItem(setImages, index)}
+                  aria-label={`Remove image ${index + 1}`}
                 >
-                  <ImagePreview src={image.dataUrl} index={index} />
-                  <div className="min-w-0">
-                    <p className="break-words text-sm font-medium text-ink">
-                      {image.name}
-                    </p>
-                    <p className="mt-1 text-xs text-[#85877d]">
-                      {(image.size / (1024 * 1024)).toFixed(2)} MB
-                    </p>
-                  </div>
+                  Remove
+                </button>
+              </div>
+            ))}
+          </section>
+
+          <section className="grid gap-4" aria-labelledby="sizes-heading">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7df] pb-3">
+              <div>
+                <h2 className="text-sm font-semibold" id="sizes-heading">
+                  Sizes
+                </h2>
+                <p className="mt-1 text-xs text-[#74776e]">
+                  Optional. Add sizes such as S, M, or 42.
+                </p>
+              </div>
+              <button
+                className="rounded-md border border-[#cdd5ca] px-3 py-2 text-xs font-semibold text-green hover:bg-[#f5f7f3]"
+                type="button"
+                onClick={() => addListItem(setSizes)}
+              >
+                + Add size
+              </button>
+            </div>
+
+            {sizes.length === 0 && (
+              <p className="text-sm text-[#74776e]">
+                No sizes added. Use “Add size” if this product has sizes.
+              </p>
+            )}
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              {sizes.map((size, index) => (
+                <div className="flex gap-2" key={`size-${index}`}>
+                  <label className="sr-only" htmlFor={`size-${index}`}>
+                    Size {index + 1}
+                  </label>
+                  <input
+                    className="h-11 min-w-0 flex-1 rounded-md border border-[#deded5] px-3 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
+                    id={`size-${index}`}
+                    name={`size-${index}`}
+                    placeholder="e.g. M"
+                    value={size}
+                    onChange={(event) =>
+                      updateListItem(setSizes, index, event.target.value)
+                    }
+                  />
                   <button
-                    className="justify-self-start text-xs font-medium text-[#9a4b43] underline-offset-4 hover:underline sm:justify-self-auto"
+                    className="px-2 text-xs font-medium text-[#9a4b43] underline-offset-4 hover:underline"
                     type="button"
-                    onClick={() => removeListItem(setImages, index)}
-                    aria-label={`Remove image ${index + 1}`}
+                    onClick={() => removeListItem(setSizes, index)}
+                    aria-label={`Remove size ${index + 1}`}
                   >
                     Remove
                   </button>
                 </div>
               ))}
-            </section>
+            </div>
+          </section>
 
-            <section className="grid gap-4" aria-labelledby="sizes-heading">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7df] pb-3">
-                <div>
-                  <h2 className="text-sm font-semibold" id="sizes-heading">
-                    Sizes
-                  </h2>
-                  <p className="mt-1 text-xs text-[#74776e]">
-                    Optional. Add sizes such as S, M, or 42.
-                  </p>
-                </div>
-                <button
-                  className="rounded-md border border-[#cdd5ca] px-3 py-2 text-xs font-semibold text-green hover:bg-[#f5f7f3]"
-                  type="button"
-                  onClick={() => addListItem(setSizes)}
-                >
-                  + Add size
-                </button>
-              </div>
-
-              {sizes.length === 0 && (
-                <p className="text-sm text-[#74776e]">
-                  No sizes added. Use “Add size” if this product has sizes.
-                </p>
-              )}
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {sizes.map((size, index) => (
-                  <div className="flex gap-2" key={`size-${index}`}>
-                    <label className="sr-only" htmlFor={`size-${index}`}>
-                      Size {index + 1}
-                    </label>
-                    <input
-                      className="h-11 min-w-0 flex-1 rounded-md border border-[#deded5] px-3 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
-                      id={`size-${index}`}
-                      name={`size-${index}`}
-                      placeholder="e.g. M"
-                      value={size}
-                      onChange={(event) =>
-                        updateListItem(setSizes, index, event.target.value)
-                      }
-                    />
-                    <button
-                      className="px-2 text-xs font-medium text-[#9a4b43] underline-offset-4 hover:underline"
-                      type="button"
-                      onClick={() => removeListItem(setSizes, index)}
-                      aria-label={`Remove size ${index + 1}`}
-                    >
-                      Remove
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {status && (
-              <p
-                className={`rounded-md px-4 py-3 text-sm ${
-                  status.type === "error"
-                    ? "bg-red-50 text-red-800"
-                    : "bg-green-50 text-green-900"
-                }`}
-                role={status.type === "error" ? "alert" : "status"}
-              >
-                {status.message}
-              </p>
-            )}
-
-            <button
-              className="flex h-12 items-center justify-center rounded-md bg-[#343d37] px-5 text-sm font-semibold text-white hover:bg-[#252e28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green disabled:cursor-wait disabled:opacity-60"
-              type="submit"
-              disabled={isSubmitting || isProcessingImages}
+          {status && (
+            <p
+              className={`rounded-md px-4 py-3 text-sm ${
+                status.type === "error"
+                  ? "bg-red-50 text-red-800"
+                  : "bg-green-50 text-green-900"
+              }`}
+              role={status.type === "error" ? "alert" : "status"}
             >
-              {isProcessingImages
-                ? "Preparing images..."
-                : isSubmitting
-                  ? "Adding product..."
-                  : "Add product"}
-            </button>
-          </form>
+              {status.message}
+            </p>
+          )}
+
+          <button
+            className="flex h-12 items-center justify-center rounded-md bg-[#343d37] px-5 text-sm font-semibold text-white hover:bg-[#252e28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green disabled:cursor-wait disabled:opacity-60"
+            type="submit"
+            disabled={isSubmitting || isProcessingImages}
+          >
+            {isProcessingImages
+              ? "Preparing images..."
+              : isSubmitting
+                ? "Adding product..."
+                : "Add product"}
+          </button>
+        </form>
       </section>
     </StoreLayout>
   );

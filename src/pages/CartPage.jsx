@@ -73,9 +73,13 @@ function CartPage() {
   return (
     <StoreLayout>
       <div className="mb-8">
-        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">AUWAL MONOGRAM · YOUR CART</p>
+        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">
+          AUWAL MONOGRAM · YOUR CART
+        </p>
         <h1 className="mt-2 font-serif text-4xl font-medium">Your cart</h1>
-        <p className="mt-2 text-sm text-[#73766d]">Review your picks before placing your order.</p>
+        <p className="mt-2 text-sm text-[#73766d]">
+          Review your picks before placing your order.
+        </p>
       </div>
 
       <FeedbackMessage error={error} />
@@ -84,7 +88,10 @@ function CartPage() {
       ) : items.length === 0 ? (
         <div className="rounded-xl border border-[#e8e7df] bg-white p-8 text-center">
           <p className="text-[#73766d]">Your cart is empty.</p>
-          <Link className="mt-4 inline-block font-semibold text-green hover:underline" to="/">
+          <Link
+            className="mt-4 inline-block font-semibold text-green hover:underline"
+            to="/"
+          >
             Browse products
           </Link>
         </div>
@@ -97,12 +104,17 @@ function CartPage() {
                 key={`${item.productId}-${item.size}-${item.color}`}
               >
                 <div>
-                  <h2 className="font-serif text-xl font-medium">{item.title}</h2>
+                  <h2 className="font-serif text-xl font-medium">
+                    {item.title}
+                  </h2>
                   <p className="mt-1 text-sm text-[#73766d]">
                     Size: {item.size || "adult"} · Quantity: {item.qtt || 1}
                   </p>
                   <p className="mt-2 text-sm font-semibold text-green">
-                    ${(Number(item.price || 0) * Number(item.qtt || 1)).toFixed(2)}
+                    NGN &nbsp;
+                    {(Number(item.price || 0) * Number(item.qtt || 1)).toFixed(
+                      2,
+                    )}
                   </p>
                 </div>
                 <button
@@ -120,7 +132,7 @@ function CartPage() {
             <h2 className="font-serif text-2xl font-medium">Order summary</h2>
             <div className="mt-5 flex justify-between border-t border-[#e8e7df] pt-4 text-sm">
               <span>Total</span>
-              <strong>${total.toFixed(2)}</strong>
+              <strong>NGN {total.toFixed(2)}</strong>
             </div>
             <button
               className="mt-5 h-11 w-full rounded-md bg-green text-sm font-semibold text-white hover:bg-[#294a36] disabled:opacity-60"

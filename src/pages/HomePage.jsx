@@ -50,7 +50,7 @@ function ProductCard({ product }) {
         <p className="text-lg font-semibold text-green">
           {Number(product.price).toLocaleString(undefined, {
             style: "currency",
-            currency: "USD",
+            currency: "NGN",
           })}
         </p>
         {product.sizes?.length > 0 && (
@@ -67,7 +67,9 @@ function ProductCard({ product }) {
               onChange={(event) => setSize(event.target.value)}
             >
               {clothingSizes.map((itemSize) => (
-                <option key={itemSize} value={itemSize}>{itemSize}</option>
+                <option key={itemSize} value={itemSize}>
+                  {itemSize}
+                </option>
               ))}
             </select>
           </label>
@@ -78,7 +80,7 @@ function ProductCard({ product }) {
               type="number"
               min="1"
               value={quantity}
-              onChange={(event) => setQuantity(Number(event.target.value))}
+              onChange={(event) => setQuantity(event.target.value)}
             />
           </label>
         </div>
@@ -136,7 +138,8 @@ function HomePage() {
               Wear your mark.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b7065]">
-              Discover thoughtful pieces that bring a personal touch to everyday style.
+              Discover thoughtful pieces that bring a personal touch to everyday
+              style.
             </p>
           </div>
           <a
@@ -148,20 +151,30 @@ function HomePage() {
         </div>
       </section>
 
-      <div id="collection" className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div
+        id="collection"
+        className="mb-5 flex flex-wrap items-end justify-between gap-3"
+      >
         <div>
           <p className="text-xs font-bold tracking-[1.4px] text-[#9b755a]">
             THE COLLECTION
           </p>
-          <h2 className="mt-1 font-serif text-3xl font-medium">Shop available products</h2>
+          <h2 className="mt-1 font-serif text-3xl font-medium">
+            Shop available products
+          </h2>
         </div>
-        <Link className="text-sm font-medium text-green underline-offset-4 hover:underline" to="/my-cart">
+        <Link
+          className="text-sm font-medium text-green underline-offset-4 hover:underline"
+          to="/my-cart"
+        >
           View your cart
         </Link>
       </div>
 
       {error && <FeedbackMessage error>{error}</FeedbackMessage>}
-      {loading && <p className="py-12 text-center text-[#73766d]">Loading products…</p>}
+      {loading && (
+        <p className="py-12 text-center text-[#73766d]">Loading products…</p>
+      )}
       {!loading && !error && availableProducts.length === 0 && (
         <p className="rounded-xl bg-white p-8 text-center text-[#73766d]">
           There are no products available right now. Check back soon.

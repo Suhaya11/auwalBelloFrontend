@@ -33,10 +33,13 @@ function AdminOrdersPage() {
     setSavingOrderId(order._id);
     setError("");
     try {
-      const updated = await apiRequest(`/api/checkouts/${action}/${order._id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ note: notes[order._id] || "" }),
-      });
+      const updated = await apiRequest(
+        `/api/checkouts/${action}/${order._id}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({ note: notes[order._id] || "" }),
+        },
+      );
       setOrders((current) =>
         current.map((item) => (item._id === order._id ? updated : item)),
       );
@@ -50,9 +53,15 @@ function AdminOrdersPage() {
   return (
     <StoreLayout>
       <div className="mb-8">
-        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">AUWAL MONOGRAM · ORDER DESK</p>
-        <h1 className="mt-2 font-serif text-4xl font-medium">Customer orders</h1>
-        <p className="mt-2 text-sm text-[#73766d]">Review new orders and update their status.</p>
+        <p className="text-xs font-bold tracking-[1.5px] text-[#9b755a]">
+          AUWAL MONOGRAM · ORDER DESK
+        </p>
+        <h1 className="mt-2 font-serif text-4xl font-medium">
+          Customer orders
+        </h1>
+        <p className="mt-2 text-sm text-[#73766d]">
+          Review new orders and update their status.
+        </p>
       </div>
       <FeedbackMessage error={error} />
       {loading ? (
@@ -64,12 +73,16 @@ function AdminOrdersPage() {
       ) : (
         <div className="grid gap-4">
           {orders.map((order) => (
-            <article className="rounded-xl border border-[#e8e7df] bg-white p-5" key={order._id}>
+            <article
+              className="rounded-xl border border-[#e8e7df] bg-white p-5"
+              key={order._id}
+            >
               <div className="flex flex-wrap justify-between gap-3">
                 <div>
                   <h2 className="font-semibold">Order {order._id}</h2>
                   <p className="mt-1 text-xs text-[#85877d]">
-                    Customer ID: {order.userId} · {new Date(order.createdAt).toLocaleString()}
+                    Customer ID: {order.userId} ·{" "}
+                    {new Date(order.createdAt).toLocaleString()}
                   </p>
                 </div>
                 <span className="h-fit rounded-full bg-[#edf0e9] px-3 py-1 text-xs font-semibold capitalize text-green">
@@ -78,14 +91,28 @@ function AdminOrdersPage() {
               </div>
               <ul className="mt-4 grid gap-2 border-t border-[#e8e7df] pt-4">
                 {order.products?.map((product, index) => (
-                  <li className="flex flex-wrap justify-between gap-3 text-sm" key={`${product.productId}-${index}`}>
-                    <span>{product.title} · {product.size} · ×{product.qtt}</span>
-                    <span>${(Number(product.price || 0) * Number(product.qtt || 1)).toFixed(2)}</span>
+                  <li
+                    className="flex flex-wrap justify-between gap-3 text-sm"
+                    key={`${product.productId}-${index}`}
+                  >
+                    <span>
+                      {product.title} · {product.size} · ×{product.qtt}
+                    </span>
+                    <span>
+                      NGN{" "}
+                      {(
+                        Number(product.price || 0) * Number(product.qtt || 1)
+                      ).toFixed(2)}
+                    </span>
                   </li>
                 ))}
               </ul>
-              {order.note && <p className="mt-3 bg-[#f7f6f1] p-3 text-sm">{order.note}</p>}
-              {!["cancelled", "declined", "completed"].includes(order.status) && (
+              {order.note && (
+                <p className="mt-3 bg-[#f7f6f1] p-3 text-sm">{order.note}</p>
+              )}
+              {!["cancelled", "declined", "completed"].includes(
+                order.status,
+              ) && (
                 <div className="mt-4 grid gap-3">
                   <label className="grid gap-2 text-sm font-medium">
                     Note for the customer
@@ -113,7 +140,9 @@ function AdminOrdersPage() {
                         disabled={savingOrderId === order._id}
                         onClick={() => updateOrder(order, action)}
                       >
-                        {savingOrderId === order._id ? "Saving…" : `Mark ${action}`}
+                        {savingOrderId === order._id
+                          ? "Saving…"
+                          : `Mark ${action}`}
                       </button>
                     ))}
                   </div>
