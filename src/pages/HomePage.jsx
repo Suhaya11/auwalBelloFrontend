@@ -4,6 +4,7 @@ import FeedbackMessage from "../components/FeedbackMessage.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import StoreLayout from "../components/StoreLayout.jsx";
 import { apiRequest } from "../lib/api.js";
+import { formatNaira } from "../lib/currency.js";
 
 const clothingSizes = ["adult", "tenager", "boy", "infant"];
 
@@ -48,10 +49,7 @@ function ProductCard({ product }) {
           </p>
         </div>
         <p className="text-lg font-semibold text-green">
-          {Number(product.price).toLocaleString(undefined, {
-            style: "currency",
-            currency: "NGN",
-          })}
+          {formatNaira(product.price)}
         </p>
         {product.sizes?.length > 0 && (
           <p className="text-xs text-[#73766d]">

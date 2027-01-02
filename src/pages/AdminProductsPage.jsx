@@ -4,6 +4,7 @@ import FeedbackMessage from "../components/FeedbackMessage.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import StoreLayout from "../components/StoreLayout.jsx";
 import { apiRequest } from "../lib/api.js";
+import { formatNaira } from "../lib/currency.js";
 
 function AdminProductsPage() {
   const [products, setProducts] = useState([]);
@@ -74,7 +75,9 @@ function AdminProductsPage() {
               <div className="grid gap-2 p-4">
                 <h2 className="font-serif text-xl font-medium">{product.title}</h2>
                 <p className="line-clamp-2 text-sm text-[#73766d]">{product.description}</p>
-                <p className="font-semibold text-green">${Number(product.price).toFixed(2)}</p>
+                <p className="font-semibold text-green">
+                  {formatNaira(product.price)}
+                </p>
                 <p className="text-xs capitalize text-[#73766d]">Status: {product.status}</p>
                 <div className="mt-2 flex gap-2">
                   <Link

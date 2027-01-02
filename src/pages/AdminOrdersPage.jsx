@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FeedbackMessage from "../components/FeedbackMessage.jsx";
 import StoreLayout from "../components/StoreLayout.jsx";
 import { apiRequest } from "../lib/api.js";
+import { formatNaira } from "../lib/currency.js";
 
 const availableActions = ["paid", "completed", "declined"];
 
@@ -99,10 +100,9 @@ function AdminOrdersPage() {
                       {product.title} · {product.size} · ×{product.qtt}
                     </span>
                     <span>
-                      NGN{" "}
-                      {(
+                      {formatNaira(
                         Number(product.price || 0) * Number(product.qtt || 1)
-                      ).toFixed(2)}
+                      )}
                     </span>
                   </li>
                 ))}

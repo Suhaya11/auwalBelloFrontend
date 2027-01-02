@@ -86,8 +86,13 @@ function AdminEditProductPage() {
             <textarea className="min-h-32 rounded-md border border-[#deded5] p-3" id="edit-description" name="description" minLength="10" maxLength="200" defaultValue={product.description} required />
           </label>
           <label className="grid gap-2 text-sm font-medium" htmlFor="edit-price">
-            Price
-            <input className="h-11 rounded-md border border-[#deded5] px-3" id="edit-price" name="price" type="number" min="0.01" step="0.01" defaultValue={product.price} required />
+            Price (NGN)
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#74776e]">
+                ₦
+              </span>
+              <input className="h-11 w-full rounded-md border border-[#deded5] pl-7 pr-3" id="edit-price" name="price" type="number" min="0.01" step="0.01" defaultValue={product.price} required />
+            </div>
           </label>
           <label className="grid gap-2 text-sm font-medium" htmlFor="edit-images">
             Image references (one URL or <code>gridfs:&lt;id&gt;</code> per line)

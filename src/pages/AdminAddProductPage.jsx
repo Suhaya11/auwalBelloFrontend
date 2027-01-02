@@ -241,19 +241,19 @@ function AdminAddProductPage() {
               </label>
 
               <label className="grid gap-2 text-sm font-medium" htmlFor="price">
-                Price
+                Price (NGN)
                 <div className="relative">
-                  <span className="absolute  pr-6 top-1/2 left-3 -translate-y-1/2 text-sm text-[#74776e]">
-                    N
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#74776e]">
+                    ₦
                   </span>
                   <input
-                    className="h-11 w-full  rounded-md border border-[#deded5] pr-3 pl-7 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
+                    className="h-11 w-full rounded-md border border-[#deded5] pr-3 pl-7 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15"
                     id="price"
                     name="price"
                     type="number"
                     min="0.01"
                     step="0.01"
-                    placeholder="NGN 0.00"
+                    placeholder="0.00"
                     required
                   />
                 </div>
@@ -326,7 +326,7 @@ function AdminAddProductPage() {
               >
                 <ImagePreview src={image.dataUrl} index={index} />
                 <div className="min-w-0">
-                  <p className="break-words text-sm font-medium text-ink">
+                  <p className="wrap-break-words text-sm font-medium text-ink">
                     {image.name}
                   </p>
                   <p className="mt-1 text-xs text-[#85877d]">

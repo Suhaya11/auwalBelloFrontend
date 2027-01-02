@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import FeedbackMessage from "../components/FeedbackMessage.jsx";
 import StoreLayout from "../components/StoreLayout.jsx";
 import { apiRequest } from "../lib/api.js";
+import { formatNaira } from "../lib/currency.js";
 
 function CartPage() {
   const navigate = useNavigate();
@@ -111,9 +112,8 @@ function CartPage() {
                     Size: {item.size || "adult"} · Quantity: {item.qtt || 1}
                   </p>
                   <p className="mt-2 text-sm font-semibold text-green">
-                    NGN &nbsp;
-                    {(Number(item.price || 0) * Number(item.qtt || 1)).toFixed(
-                      2,
+                    {formatNaira(
+                      Number(item.price || 0) * Number(item.qtt || 1),
                     )}
                   </p>
                 </div>
@@ -132,7 +132,7 @@ function CartPage() {
             <h2 className="font-serif text-2xl font-medium">Order summary</h2>
             <div className="mt-5 flex justify-between border-t border-[#e8e7df] pt-4 text-sm">
               <span>Total</span>
-              <strong>NGN {total.toFixed(2)}</strong>
+              <strong>{formatNaira(total)}</strong>
             </div>
             <button
               className="mt-5 h-11 w-full rounded-md bg-green text-sm font-semibold text-white hover:bg-[#294a36] disabled:opacity-60"

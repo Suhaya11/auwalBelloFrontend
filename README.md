@@ -2,6 +2,8 @@
 
 This React/Vite app provides the shop, customer account pages, and admin tools. The shared header updates its links for the signed-in customer or admin.
 
+All product prices are displayed and entered in Nigerian naira (NGN).
+
 ## Pages
 
 Customer pages:
