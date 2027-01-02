@@ -54,3 +54,9 @@ Set `VITE_ROOT_URL` in `.env` to the backend base URL, then run:
 npm install
 npm run dev
 ```
+
+## Render deployment
+
+Create a Render **Static Site** for `frontend/`, with build command `npm install && npm run build` and publish directory `dist`. Set `VITE_ROOT_URL` in the Static Site's environment settings to the backend service's full HTTPS URL (without a trailing slash). This value is embedded at build time, so changing it requires a new deployment. Add a rewrite rule from `/*` to `/index.html` with status `200` so direct links and refreshes work with the client-side routes.
+
+Set the backend service's `FRONT_END_URL` to this Static Site's full HTTPS origin. For local development, `frontend/.env.example` and `backend/.env.example` show the corresponding local URL values.
